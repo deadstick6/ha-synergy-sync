@@ -4,10 +4,9 @@
 set -e
 
 export DISPLAY=:99
-export PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 export NOVNC_DIR=/usr/share/novnc
 
-# Virtual display Chromium draws on, and a VNC server the panel's noVNC viewer
+# Virtual display the login window draws on, and a VNC server the panel's noVNC viewer
 # reaches through the add-on's own /websockify bridge (localhost only).
 rm -f /tmp/.X99-lock
 Xvfb :99 -screen 0 1280x800x24 -nolisten tcp &
