@@ -2,7 +2,7 @@ name: Synergy Sync
 version: "0.3.1"
 slug: synergy_sync
 url: https://github.com/pmstick/ha-synergy-sync
-image: ghcr.io/pmstick/{arch}-ha-synergy-sync
+image: ghcr.io/deadstick6/{arch}-ha-synergy-sync
 description: Import Synergy (WA) half-hourly grid import and solar export into the Energy dashboard
 arch:
   - aarch64
