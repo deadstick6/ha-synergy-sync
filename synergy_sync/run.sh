@@ -5,6 +5,8 @@ set -e
 
 export DISPLAY=:99
 export NOVNC_DIR=/usr/share/novnc
+# No GPU here: compositing in software makes typing and scrolling crawl.
+export WEBKIT_DISABLE_COMPOSITING_MODE=1
 
 # Virtual display the login window draws on, and a VNC server the panel's noVNC viewer
 # reaches through the add-on's own /websockify bridge (localhost only).
