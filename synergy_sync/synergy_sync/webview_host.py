@@ -48,7 +48,7 @@ HOOK_JS = r"""
         const ctx = p.get('aura.context') || '', tok = p.get('aura.token');
         if (ctx.includes('siteforce:communityApp') && tok) {
           const first = !window.__synergyAuth;
-          window.__synergyAuth = {ctx, tok, page: p.get('aura.pageURI') || '/s/'};
+          window.__synergyAuth = {ctx, tok, page: p.get('aura.pageURI') || '/s/', url: this.__u.split('?')[0]};
           if (first) report({event: 'logged_in'});
         }
         if ((p.get('message') || '').includes('MyAccount_Captcha')) {
@@ -77,7 +77,7 @@ void (async (req) => {
   try {
     const body = new URLSearchParams({message: req.message, 'aura.context': a.ctx,
                                       'aura.token': a.tok, 'aura.pageURI': a.page});
-    const r = await fetch('/s/sfsites/aura?r=' + req.id + '&aura.ApexAction.execute=1',
+    const r = await fetch(a.url + '?r=' + req.id + '&aura.ApexAction.execute=1',
                           {method: 'POST', body, credentials: 'include'});
     reply(r.status, await r.text());
   } catch (e) {
